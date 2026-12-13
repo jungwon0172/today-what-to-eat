@@ -1,4 +1,4 @@
-const CACHE_NAME = "todaywhattoeat-cache-v3";
+const CACHE_NAME = "todaywhattoeat-cache-v4";
 const CORE_ASSETS = [
   "/", "/index.html", "/guide.html", "/about.html", "/install.html",
   "/privacy.html", "/terms.html", "/contact.html",

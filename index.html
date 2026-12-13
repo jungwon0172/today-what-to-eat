@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://today-what-to-eat-flax.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://today-what-to-eat-flax.vercel.app/#website", "url": "https://today-what-to-eat-flax.vercel.app/", "name": "오늘 뭐 먹지", "inLanguage": "ko"}, {"@type": "WebApplication", "@id": "https://today-what-to-eat-flax.vercel.app/#app", "url": "https://today-what-to-eat-flax.vercel.app/", "name": "오늘 뭐 먹지 — 식단 투두", "description": "키·몸무게·인바디 수치로 하루 적정 칼로리와 탄수화물·단백질·지방 목표를 계산하고, 날짜별로 식단을 기록·계획하며 남은 매크로에 맞는 메뉴를 추천받는 무료 웹 도구", "applicationCategory": "HealthApplication", "operatingSystem": "Any (웹 브라우저, 홈 화면 설치 가능)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["날짜별 식단 기록·계획(과거·오늘·미래)", "BMR·TDEE·BMI 계산 (Mifflin-St Jeor / Katch-McArdle)", "다이어트·저탄고지·유지·린벌크·벌크업 목표 칼로리·탄단지 계산", "남은 매크로 기반 메뉴 추천", "음식 약 290종 검색 및 직접 추가", "회원가입 없음, 기록은 기기 브라우저에만 저장"], "isPartOf": {"@id": "https://today-what-to-eat-flax.vercel.app/#website"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://today-what-to-eat-flax.vercel.app/#website", "url": "https://today-what-to-eat-flax.vercel.app/", "name": "오늘 뭐 먹지", "inLanguage": "ko"}, {"@type": "WebApplication", "@id": "https://today-what-to-eat-flax.vercel.app/#app", "url": "https://today-what-to-eat-flax.vercel.app/", "name": "오늘 뭐 먹지 — 식단 투두", "description": "키·몸무게·인바디 수치로 하루 적정 칼로리와 탄수화물·단백질·지방 목표를 계산하고, 날짜별로 식단을 기록·계획하며 남은 매크로에 맞는 메뉴를 추천받는 무료 웹 도구", "applicationCategory": "HealthApplication", "operatingSystem": "Any (웹 브라우저, 홈 화면 설치 가능)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["날짜별 식단 기록·계획(과거·오늘·미래)", "한 줄 입력으로 음식 기록 (예: 닭가슴살 150g, 밥 반공기)", "신체 정보 기반 끼니별 하루 식단 자동 생성", "BMR·TDEE·BMI 계산 (Mifflin-St Jeor / Katch-McArdle)", "다이어트·저탄고지·유지·린벌크·벌크업 목표 칼로리·탄단지 계산", "남은 매크로 기반 메뉴 추천", "음식 약 290종 검색 및 직접 추가", "회원가입 없음, 기록은 기기 브라우저에만 저장"], "isPartOf": {"@id": "https://today-what-to-eat-flax.vercel.app/#website"}}]}</script>
 <meta name="naver-site-verification" content="88f708adc0798f2d289ea3e2fa4974dc36bc3f16" />
 <meta name="naver-site-verification" content="bdc2d97427352b3548e674cb8204fd1c0ae719c0" />
 <link rel="manifest" href="/manifest.json">
@@ -121,6 +121,32 @@
   .ad-slot:has(ins[data-ad-status="unfilled"]){display:none;}
   .ad-slot .ad-label{display:none;font-size:10px;color:var(--ink-soft);text-align:left;margin-bottom:4px;letter-spacing:0.5px;}
   .ad-slot:has(ins[data-ad-status="filled"]) .ad-label{display:block;}
+  /* 빠른 입력 · 자동 식단 */
+  .quick-wrap{display:flex;gap:8px;}
+  .quick-wrap input{flex:1;font-size:14px;padding:11px 12px;border-color:var(--forest);}
+  .quick-wrap button{padding:0 14px;border-radius:9px;border:none;background:var(--forest);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
+  .qi-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
+  .qi-row:last-child{border-bottom:none;}
+  .qi-row .info{flex:1;min-width:0;}
+  .qi-row .meta{color:var(--ink-soft);font-size:11px;margin-top:2px;}
+  .qi-row .del{border:none;background:none;color:var(--ink-soft);font-size:13px;cursor:pointer;padding:4px;}
+  .qi-select{font-size:11px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:200px;}
+  .qi-mini{padding:5px 9px;border-radius:7px;border:1px solid var(--forest);background:#fff;color:var(--forest);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .meal-dot{font-size:10px;font-weight:700;margin-left:4px;}
+  .btn-main{width:100%;padding:11px;border-radius:10px;border:none;background:var(--forest);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn-sub{flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;}
+  .pf-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;}
+  .pf-line b{color:var(--ink);}
+  .pf-edit{color:var(--forest);text-decoration:underline;cursor:pointer;font-weight:700;flex-shrink:0;}
+  .pf-goal{background:var(--forest-soft);color:var(--forest);border-radius:10px;padding:9px 12px;font-size:13px;margin:8px 0 12px;}
+  .plan-meal{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px;background:#FAF9F5;}
+  .plan-meal-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--ink-soft);}
+  .plan-item{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;}
+  .plan-item .meta{color:var(--ink-soft);font-size:11px;white-space:nowrap;}
+  .plan-sum{font-size:12px;color:var(--ink-soft);margin-top:10px;text-align:center;}
+  .plan-sum b{color:var(--forest);}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
@@ -129,7 +155,7 @@
     <h1>오늘 뭐 먹지</h1>
     <nav class="top-links"><a href="/about.html">소개</a><a href="/contact.html">문의</a></nav>
   </div>
-  <p class="sub">어제, 오늘, 내일 계획까지 — 남은 매크로 기반 추천</p>
+  <p class="sub">한 줄로 기록하고, 내 몸에 맞춘 식단은 버튼 한 번으로</p>
 
   <div class="tabs">
     <button id="tabDash" class="active" onclick="switchTab('dash')">투두</button>
@@ -241,6 +267,56 @@
         <div class="macro-box"><div class="label">지방</div><div class="val" id="d-fat">0/0</div><div class="bar-track"><div class="bar-fill fat" id="b-fat" style="width:0%"></div></div></div>
       </div>
       <div class="hint" id="calcHint"></div>
+    </div>
+
+    <div class="card" id="planCard">
+      <h2>🍱 내 몸에 맞춘 하루 식단</h2>
+      <div id="profileSummary"></div>
+      <div id="profileForm" class="hidden" style="margin-bottom:12px;">
+        <div class="row">
+          <button class="opt active" id="pfMale" onclick="setPfGender('male')">남성</button>
+          <button class="opt" id="pfFemale" onclick="setPfGender('female')">여성</button>
+        </div>
+        <div class="macro-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px;">
+          <div class="macro-box"><div class="label">키(cm)</div><input type="number" id="pfHeight" placeholder="170" style="text-align:center;padding:4px;"></div>
+          <div class="macro-box"><div class="label">몸무게(kg)</div><input type="number" id="pfWeight" placeholder="65" style="text-align:center;padding:4px;"></div>
+          <div class="macro-box"><div class="label">나이</div><input type="number" id="pfAge" placeholder="25" style="text-align:center;padding:4px;"></div>
+          <div class="macro-box"><div class="label">골격근량(kg)</div><input type="number" id="pfMuscle" placeholder="선택" style="text-align:center;padding:4px;"></div>
+          <div class="macro-box"><div class="label">체지방률(%)</div><input type="number" id="pfBodyFat" placeholder="선택" style="text-align:center;padding:4px;"></div>
+          <div class="macro-box"><div class="label">주 운동(일)</div><input type="number" id="pfDays" min="0" max="7" placeholder="3" style="text-align:center;padding:4px;"></div>
+        </div>
+        <button class="btn-main" style="margin-top:10px;" onclick="submitProfile()">저장하고 식단 짜기</button>
+        <div class="hint">골격근량·체지방률은 인바디 결과지에 있어요. 모르면 비워도 돼요.</div>
+      </div>
+      <div id="planModeWrap" class="hidden">
+        <div class="hint" style="margin:0 0 6px;">지금 목표 (누르면 칼로리·탄단지가 바로 바뀌어요)</div>
+        <div class="row" id="planModeRow"></div>
+        <div class="hint" id="planModeHint"></div>
+      </div>
+      <div id="planActions" class="hidden" style="margin-top:12px;">
+        <button class="btn-main" onclick="generatePlan()">✨ 하루 식단 자동으로 짜기</button>
+      </div>
+      <div id="planList"></div>
+      <div id="planApplyRow" class="hidden" style="margin-top:10px;">
+        <button class="btn-main" id="planApplyBtn" onclick="applyPlan(false)">이 날 식단에 넣기</button>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn-sub" onclick="generatePlan()">🔄 다른 메뉴로</button>
+          <button class="btn-sub" onclick="applyPlan(true)">기존 것 지우고 넣기</button>
+          <button class="btn-sub" onclick="fillWeek()">📅 일주일 채우기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ 한 줄로 기록하기</h2>
+      <div class="quick-wrap">
+        <input type="text" id="quickBox" placeholder="예: 닭가슴살 150g, 밥 반공기" oninput="onQuickInput()" onkeydown="onQuickKey(event)" autocomplete="off">
+        <button onclick="quickRows = parseQuickText(document.getElementById('quickBox').value); commitQuick();">기록</button>
+      </div>
+      <div style="margin-top:8px;"><div class="row" id="quickMealRow"></div></div>
+      <div id="quickPreview" style="margin-top:6px;"></div>
+      <button class="btn-main hidden" id="quickAddBtn" style="margin-top:8px;" onclick="commitQuick()">기록하기</button>
+      <div class="hint">쉼표로 여러 개를 한 번에 써도 돼요. "아침 오트밀, 바나나"처럼 끼니를 앞에 쓰면 그 끼니로 들어가요.</div>
     </div>
 
     <div class="card" id="recCard">
@@ -868,8 +944,13 @@ async function applyCalcToGoal(){
   goal.carb = lastCalcResult.carb;
   goal.protein = lastCalcResult.protein;
   goal.fat = lastCalcResult.fat;
-  goal.type = "IIFYM(직접입력)";
+  goal.type = calcGoalDir;
   try{ await appStorage.set(goalKey, JSON.stringify(goal)); }catch(e){}
+  const n = id => Number(document.getElementById(id).value) || 0;
+  profile = {gender: calcGender, height: n('calcHeight'), weight: n('calcWeight'), age: n('calcAge'),
+    bodyFat: n('calcBodyFat'), muscle: n('calcMuscleMass'), days: n('activityDays'), mode: calcGoalDir};
+  await saveProfile();
+  renderProfileCard();
   fillGoalInputs();
   buildDietTypeButtons();
   switchTab('dash');
@@ -894,7 +975,8 @@ function guessMealTag(){
 let selectedMealTag = guessMealTag();
 
 function buildMealTagChips(){
-  const row = document.getElementById('mealTagRow');
+  ['mealTagRow','quickMealRow'].forEach(id=>{
+  const row = document.getElementById(id);
   if(!row) return;
   row.innerHTML = '';
   MEAL_TAGS.forEach(mt=>{
@@ -902,8 +984,9 @@ function buildMealTagChips(){
     btn.textContent = mt.key;
     const isActive = selectedMealTag === mt.key;
     btn.style.cssText = `padding:7px 14px;border-radius:20px;border:1.5px solid ${isActive ? mt.color : 'var(--line)'};background:${isActive ? mt.color : '#fff'};color:${isActive ? '#fff' : 'var(--ink-soft)'};font-size:12px;font-weight:700;cursor:pointer;`;
-    btn.onclick = ()=>{ selectedMealTag = mt.key; buildMealTagChips(); };
+    btn.onclick = ()=>{ selectedMealTag = mt.key; buildMealTagChips(); if(typeof renderQuickPreview==='function') renderQuickPreview(); };
     row.appendChild(btn);
+  });
   });
 }
 function mealTagInfo(key){
@@ -934,6 +1017,7 @@ async function loadForDate(){
 
   document.getElementById('recCard').classList.toggle('hidden', !isTodayDate(currentDate));
 
+  if(typeof renderPlan==='function' && planDraft) renderPlan();
   try{
     const r = await appStorage.get(fmtKey(currentDate));
     const raw = (r && r.value) ? JSON.parse(r.value) : [];
@@ -1428,8 +1512,534 @@ function renderInfoList(){
   });
 }
 
+/* ===== 공통: 음식 이름에서 기준 분량 읽기 ===== */
+const UNIT_RE = /(\d+(?:\.\d+)?|1\/2)\s*(g|ml|개|공기|그릇|인분|접시|잔|컵|캔|장|조각|스쿱|스푼|팩|봉|줄|피스|토막|꼬치|알|병|세트)/;
+const MASS_UNITS = ["g","ml"];
+function foodPortion(food){
+  const m = food.name.match(UNIT_RE);
+  if(!m) return {num:1, unit:null, raw:null};
+  const num = m[1]==="1/2" ? 0.5 : Number(m[1]);
+  const gm = food.name.match(/\((\d+)\s*g\)/);
+  return {num, unit:m[2], raw:m[0], grams: gm ? Number(gm[1]) : (m[2]==="g" ? num : null)};
+}
+function baseFoodName(name){
+  return name.replace(/\([^)]*\)/g,'').replace(UNIT_RE,'').replace(/\s+/g,' ').trim();
+}
+function fmtNum(n){ return Math.round(n*10)/10; }
+// food 를 mult 배로 만든 투두 항목. 1인분 단위 정수 배수면 수량(qty)으로, 아니면 이름에 분량을 써서 저장
+function makeLogItem(food, mult, mealTag, eaten){
+  const p = foodPortion(food);
+  const base = {tags: food.tags||[], category: food.category, eaten: !!eaten, mealTag};
+  if(Number.isInteger(mult) && mult>=1 && p.num===1 && !MASS_UNITS.includes(p.unit)){
+    return {...base, name: food.name, baseKcal: food.kcal, baseCarb: food.carb, baseProtein: food.protein, baseFat: food.fat, qty: mult};
+  }
+  let name = food.name;
+  if(Math.abs(mult-1) > 0.001){
+    if(p.raw){
+      let v = p.num*mult;
+      v = MASS_UNITS.includes(p.unit) ? Math.round(v/5)*5 : fmtNum(v);
+      const label = (p.unit==="공기" && v===0.5) ? "반 공기" : v + p.unit;
+      name = name.replace(p.raw, label).replace(/\(\d+\s*g\)/, p.grams && p.unit!=="g" ? `(${Math.round(p.grams*mult)}g)` : '');
+    } else {
+      name = `${name} ×${fmtNum(mult)}`;
+    }
+  }
+  return {...base, name,
+    baseKcal: Math.round(food.kcal*mult), baseCarb: fmtNum(food.carb*mult),
+    baseProtein: fmtNum(food.protein*mult), baseFat: fmtNum(food.fat*mult), qty: 1};
+}
+
+/* ===== 한 줄 입력 파서 ===== */
+const QI_ALIASES = {
+  "밥":"흰쌀밥 1공기","쌀밥":"흰쌀밥 1공기","흰밥":"흰쌀밥 1공기","공기밥":"흰쌀밥 1공기","현미":"현미밥 1공기",
+  "달걀":"계란 1개","계란":"계란 1개","삶은계란":"계란 1개","삶은달걀":"계란 1개","구운계란":"계란 1개","흰자":"계란흰자 3개",
+  "닭가슴살":"닭가슴살 100g","닭가슴":"닭가슴살 100g","닭안심":"닭안심 100g",
+  "우유":"우유(일반) 200ml","커피":"아메리카노 1잔","아아":"아메리카노 1잔","아메리카노":"아메리카노 1잔","라떼":"라떼(우유) 1잔",
+  "라면":"라면(일반) 1개","치킨":"치킨(후라이드) 3조각","김치":"배추김치 100g","요거트":"플레인 요거트 100g","요구르트":"플레인 요거트 100g",
+  "프로틴":"단백질 쉐이크 1스쿱","단백질쉐이크":"단백질 쉐이크 1스쿱","쉐이크":"단백질 쉐이크 1스쿱","보충제":"단백질 쉐이크 1스쿱",
+  "샐러드":"샐러드(드레싱X) 1접시","브로콜리":"삶은 브로콜리 100g","김밥":"김밥 1줄(일반)","콜라":"콜라(일반) 1캔",
+  "고구마":"고구마 200g","감자":"감자 1개(200g)","오트밀":"오트밀 50g(건조)","식빵":"식빵 1장","빵":"식빵 1장",
+  "두부":"두부 150g","연어":"연어 100g","참치":"참치캔(물) 1캔","참치캔":"참치캔(물) 1캔","새우":"새우 100g",
+  "소고기":"소고기 우둔살 100g","돼지고기":"돼지고기 안심 100g","삼겹살":"삼겹살 200g(구이)","피자":"피자 1조각(라지 1/8)",
+  "햄버거":"치즈버거 1개","버거":"치즈버거 1개","만두":"찐만두 5개","떡볶이":"떡볶이 1인분","바나나":"바나나 1개","사과":"사과 1개",
+  "아몬드":"아몬드 20g","견과":"믹스넛 소포장 25g","견과류":"믹스넛 소포장 25g","맥주":"맥주 1캔(355ml)","소주":"소주 1잔(50ml)"
+};
+const KO_NUM = {"반":0.5,"한":1,"하나":1,"두":2,"둘":2,"세":3,"셋":3,"석":3,"네":4,"넷":4,"다섯":5,"여섯":6,"일곱":7,"여덟":8,"아홉":9,"열":10};
+const QI_UNITS = "kg|g|그램|ml|미리|l|L|리터|개|알|공기|그릇|인분|접시|잔|컵|캔|장|조각|쪽|스쿱|스푼|큰술|숟가락|봉지|봉|팩|줄|피스|토막|꼬치|마리|병|줌|덩이|세트";
+const QI_AMOUNT_RE = new RegExp(`(\\d+(?:\\.\\d+)?|\\d+\\/\\d+|반|한|하나|두|둘|세|셋|석|네|넷|다섯|여섯|일곱|여덟|아홉|열)\\s*(${QI_UNITS})?(\\s*반)?(?=\\s|$|[^가-힣a-zA-Z])`);
+const MEAL_WORDS = {"아침":"아침","점심":"점심","저녁":"저녁","간식":"간식","야식":"야식"};
+
+function normKey(s){ return s.replace(/\s+/g,'').toLowerCase(); }
+function bigrams(s){ const a=[]; for(let i=0;i<s.length-1;i++) a.push(s.slice(i,i+2)); return a.length?a:[s]; }
+function dice(a,b){
+  const A=bigrams(a), B=bigrams(b); let hit=0; const used=new Array(B.length).fill(false);
+  A.forEach(x=>{ const i=B.findIndex((y,j)=>!used[j]&&y===x); if(i>=0){used[i]=true;hit++;} });
+  return 2*hit/(A.length+B.length);
+}
+function matchScore(query){
+  const q = normKey(query);
+  if(!q) return 0;
+  if(QI_ALIASES[q]) return 100;
+  let best = 0;
+  allFoods().forEach(f=>{
+    const b = normKey(baseFoodName(f.name));
+    let s = 0;
+    if(b===q) s = 100; else if(b.startsWith(q)) s = 85-(b.length-q.length); else if(b.includes(q)) s = 75-(b.length-q.length);
+    if(s>best) best = s;
+  });
+  return best;
+}
+// "오트밀 바나나 하나"처럼 쉼표 없이 띄어 쓴 여러 음식을 나눈다. "소고기 쌀국수"처럼 붙여야 맞는 이름은 그대로 둔다.
+function splitBySpaces(ch){
+  const toks = ch.split(/\s+/).filter(Boolean);
+  if(toks.length<2) return [ch];
+  const isAmt = t => new RegExp(`^${QI_AMOUNT_RE.source}$`).test(t) || /^(반|\d+(\.\d+)?)$/.test(t) || new RegExp(`^(${QI_UNITS})$`).test(t);
+  const groups = [];
+  toks.forEach(t=>{
+    if(groups.length && isAmt(t)) groups[groups.length-1].amt.push(t);
+    else if(groups.length && groups[groups.length-1].amt.length===0 && matchScore(groups[groups.length-1].name.join(' ')+' '+t) >= Math.max(70, matchScore(t))) groups[groups.length-1].name.push(t);
+    else groups.push({name:[t], amt:[]});
+  });
+  const parts = groups.map(g=>[...g.name, ...g.amt].join(' '));
+  // 나눈 조각이 모두 음식으로 인식될 때만 나눈다
+  return parts.length>1 && groups.every(g=>matchScore(g.name.join(' '))>=60) ? parts : [ch];
+}
+function findFoodCandidates(query){
+  const q = normKey(query);
+  if(!q) return [];
+  const foods = allFoods();
+  const scored = foods.map(f=>{
+    const b = normKey(baseFoodName(f.name)), full = normKey(f.name);
+    let s = 0;
+    if(b===q) s = 100;
+    else if(b.startsWith(q)) s = 85 - (b.length-q.length);
+    else if(b.includes(q)) s = 75 - (b.length-q.length);
+    else if(q.includes(b) && b.length>=2) s = 70 - (q.length-b.length);
+    else if(full.includes(q)) s = 60;
+    else { const d = dice(q,b); if(d>=0.5) s = d*60; }
+    if(f.category===CUSTOM_CAT && s>0) s += 5;
+    if(/^편의점/.test(f.name)) s -= 3;
+    return {f, s};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  const alias = QI_ALIASES[q];
+  if(alias){
+    const af = foods.find(f=>f.name===alias);
+    if(af){ return [af, ...scored.map(x=>x.f).filter(f=>f!==af)].slice(0,6); }
+  }
+  return scored.slice(0,6).map(x=>x.f);
+}
+function parseAmount(chunk){
+  const m = chunk.match(QI_AMOUNT_RE);
+  if(!m) return {n:null, unit:null, rest:chunk};
+  let n = m[1].includes('/') ? Number(m[1].split('/')[0])/Number(m[1].split('/')[1]) : (KO_NUM[m[1]] ?? Number(m[1]));
+  // "한", "두" 같은 단어는 단위가 붙을 때만 수량으로 인정 (예: "한라봉" 오인 방지)
+  if(isNaN(Number(m[1])) && !m[1].includes('/') && !m[2] && !["반","하나","둘","셋","넷"].includes(m[1])) return {n:null, unit:null, rest:chunk};
+  if(m[3]) n += 0.5;
+  let unit = m[2] || null;
+  if(unit==="kg"){ n*=1000; unit="g"; }
+  if(unit==="그램") unit="g";
+  if(unit==="l"||unit==="L"||unit==="리터"){ n*=1000; unit="ml"; }
+  if(unit==="미리") unit="ml";
+  const rest = (chunk.slice(0,m.index) + ' ' + chunk.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim();
+  return {n, unit, rest};
+}
+function multiplierFor(food, n, unit){
+  if(n===null) return {mult:1, note:null};
+  const p = foodPortion(food);
+  if(unit==="g"||unit==="ml"){
+    if(p.unit===unit) return {mult:n/p.num, note:null};
+    if(unit==="g" && p.grams) return {mult:n/p.grams, note:null};
+    return {mult:1, note:`${food.name.match(UNIT_RE)?p.raw:'1인분'} 기준으로 넣었어요`};
+  }
+  if(!unit){
+    if(MASS_UNITS.includes(p.unit)) return n>=20 ? {mult:n/p.num, note:null} : {mult:n, note:null};
+    return {mult:n/(p.num||1), note:null};
+  }
+  if(p.unit && !MASS_UNITS.includes(p.unit)) return {mult:n/p.num, note:null};
+  return {mult:n, note:null};
+}
+function parseQuickText(text){
+  const cleaned = text.replace(/(먹었어요|먹었어|먹었다|먹음|마셨어요|마셨어|마심|했어요|추가|으로|에)(?=\s|,|$)/g,' ');
+  const chunks = cleaned.split(/\s*(?:,|，|\n|\+|\/(?!\d)|그리고|이랑\s|랑\s|하고\s|&)\s*/).map(s=>s.trim()).filter(Boolean);
+  let meal = null;
+  const out = [];
+  chunks.forEach(ch=>{
+    Object.keys(MEAL_WORDS).forEach(w=>{ if(ch.includes(w)){ meal = MEAL_WORDS[w]; ch = ch.replace(w,'').trim(); } });
+    if(!ch) return;
+    const whole = parseAmount(ch);
+    if(matchScore(whole.rest) < 85){
+      const parts = splitBySpaces(ch);
+      if(parts.length>1){ parts.forEach(pt=>pushChunk(pt)); return; }
+    }
+    pushChunk(ch);
+  });
+  function pushChunk(ch){
+    const {n, unit, rest} = parseAmount(ch);
+    const name = rest.replace(/[.!~]+$/,'').trim();
+    if(!name) return;
+    const cands = findFoodCandidates(name);
+    out.push({query:name, n, unit, meal, cands, pick:0});
+  }
+  return out;
+}
+
+/* ===== 한 줄 입력 UI ===== */
+let quickRows = [];
+let quickTimer = null;
+function onQuickInput(){
+  clearTimeout(quickTimer);
+  quickTimer = setTimeout(()=>{ quickRows = parseQuickText(document.getElementById('quickBox').value); renderQuickPreview(); }, 150);
+}
+function onQuickKey(e){
+  if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); quickRows = parseQuickText(document.getElementById('quickBox').value); commitQuick(); }
+}
+function quickRowItem(r){
+  const f = r.cands[r.pick];
+  if(!f) return null;
+  const {mult, note} = multiplierFor(f, r.n, r.unit);
+  return {item: makeLogItem(f, mult, r.meal || selectedMealTag, currentDate <= new Date()), note};
+}
+function renderQuickPreview(){
+  const box = document.getElementById('quickPreview');
+  const btn = document.getElementById('quickAddBtn');
+  if(quickRows.length===0){ box.innerHTML=''; btn.classList.add('hidden'); return; }
+  box.innerHTML='';
+  let okCount = 0;
+  quickRows.forEach((r, i)=>{
+    const row = document.createElement('div');
+    row.className = 'qi-row';
+    if(!r.cands.length){
+      row.innerHTML = `<div class="info"><div><b>‘${escapeHtml(r.query)}’</b> 은(는) 목록에 없어요</div><div class="meta">직접 추가하면 다음부터 바로 찾아져요</div></div>`;
+      const b = document.createElement('button'); b.className='qi-mini'; b.textContent='직접 추가';
+      b.onclick = ()=>{ toggleCustomForm(true); document.getElementById('cfName').value = r.query; document.getElementById('customFoodForm').scrollIntoView({behavior:'smooth', block:'center'}); };
+      row.appendChild(b);
+    } else {
+      okCount++;
+      const {item, note} = quickRowItem(r);
+      const t = itemTotals(item);
+      const info = document.createElement('div'); info.className='info';
+      const sel = document.createElement('select'); sel.className='qi-select';
+      r.cands.forEach((f,j)=>{ const o=document.createElement('option'); o.value=j; o.textContent=f.name; if(j===r.pick) o.selected=true; sel.appendChild(o); });
+      sel.onchange = ()=>{ r.pick = Number(sel.value); renderQuickPreview(); };
+      const label = document.createElement('div');
+      label.innerHTML = `<b>${escapeHtml(item.name)}${item.qty>1?' × '+item.qty:''}</b> <span class="meal-dot" style="color:${mealTagInfo(item.mealTag).color}">${item.mealTag}</span>`;
+      const meta = document.createElement('div'); meta.className='meta';
+      meta.textContent = `${Math.round(t.kcal)}kcal · 탄${Math.round(t.carb)} 단${Math.round(t.protein)} 지${Math.round(t.fat)}` + (note?` · ${note}`:'');
+      info.appendChild(label); info.appendChild(meta);
+      if(r.cands.length>1){ const w=document.createElement('div'); w.className='meta'; w.textContent='다른 음식이면 고르기: '; w.appendChild(sel); info.appendChild(w); }
+      row.appendChild(info);
+    }
+    const x = document.createElement('button'); x.className='del'; x.textContent='✕';
+    x.onclick = ()=>{ quickRows.splice(i,1); renderQuickPreview(); };
+    row.appendChild(x);
+    box.appendChild(row);
+  });
+  btn.classList.toggle('hidden', okCount===0);
+  btn.textContent = `${okCount}개 기록하기`;
+}
+function commitQuick(){
+  const items = quickRows.map(r=>r.cands.length ? quickRowItem(r).item : null).filter(Boolean);
+  if(!items.length) return;
+  currentLog.push(...items);
+  saveLog();
+  quickRows = quickRows.filter(r=>!r.cands.length);
+  document.getElementById('quickBox').value = quickRows.map(r=>r.query).join(', ');
+  renderQuickPreview();
+  renderAll();
+  showToast(`${items.length}개 기록했어요`);
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showToast(msg){
+  let t = document.getElementById('toast');
+  if(!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ===== 내 몸 정보 + 목표 ===== */
+const profileKey = "profile";
+let profile = null; // {gender,height,weight,age,bodyFat,muscle,days,mode}
+async function loadProfile(){
+  try{ const r = await appStorage.get(profileKey); profile = (r && r.value) ? JSON.parse(r.value) : null; }catch(e){ profile = null; }
+}
+async function saveProfile(){ try{ await appStorage.set(profileKey, JSON.stringify(profile)); }catch(e){} }
+
+function computeTargets(p, mode){
+  const heightM = p.height/100;
+  const bmi = p.weight/(heightM*heightM);
+  let bmr, lbm = null;
+  if(p.bodyFat>0){ lbm = p.weight*(1-p.bodyFat/100); bmr = 370 + 21.6*lbm; }
+  else if(p.muscle>0){ lbm = Math.min(p.muscle/0.53, p.weight); bmr = 370 + 21.6*lbm; }
+  else bmr = p.gender==='female' ? (10*p.weight + 6.25*p.height - 5*p.age - 161) : (10*p.weight + 6.25*p.height - 5*p.age + 5);
+  const tdee = bmr*activityMultiplier(p.days||0);
+  const preset = DIET_MODES[mode] || DIET_MODES["유지"];
+  const kcal = Math.round(tdee*preset.kcalMult);
+  const protein = Math.round(p.weight*preset.proteinPerKg);
+  let carb, fat;
+  if(preset.carbCapG !== null){ carb = preset.carbCapG; fat = Math.round(Math.max(0, kcal - protein*4 - carb*4)/9); }
+  else { fat = Math.round(kcal*preset.fatPct/9); carb = Math.round(Math.max(0, kcal - protein*4 - kcal*preset.fatPct)/4); }
+  return {bmi, bmr, tdee, lbm, kcal, carb, protein, fat};
+}
+function suggestMode(p){
+  const bmi = p.weight/((p.height/100)**2);
+  if(p.bodyFat>0){
+    const high = p.gender==='female' ? 30 : 22, low = p.gender==='female' ? 20 : 13;
+    if(p.bodyFat >= high) return "다이어트";
+    if(p.bodyFat <= low) return "린벌크";
+    return bmi >= 25 ? "다이어트" : "유지";
+  }
+  if(bmi >= 23) return "다이어트";
+  if(bmi < 18.5) return "린벌크";
+  return "유지";
+}
+const PLAN_MODES = ["다이어트","유지","린벌크","벌크업","저탄고지"];
+
+function readProfileForm(){
+  const v = id => Number(document.getElementById(id).value) || 0;
+  return {
+    gender: document.getElementById('pfMale').classList.contains('active') ? 'male' : 'female',
+    height: v('pfHeight'), weight: v('pfWeight'), age: v('pfAge'),
+    bodyFat: v('pfBodyFat'), muscle: v('pfMuscle'), days: v('pfDays'),
+    mode: profile && profile.mode ? profile.mode : null
+  };
+}
+function fillProfileForm(){
+  const p = profile || {gender:'male', days:3};
+  document.getElementById('pfMale').classList.toggle('active', p.gender!=='female');
+  document.getElementById('pfFemale').classList.toggle('active', p.gender==='female');
+  [['pfHeight','height'],['pfWeight','weight'],['pfAge','age'],['pfBodyFat','bodyFat'],['pfMuscle','muscle'],['pfDays','days']]
+    .forEach(([id,k])=>{ document.getElementById(id).value = p[k] ? p[k] : (k==='days' ? (p.days ?? 3) : ''); });
+}
+function setPfGender(g){
+  document.getElementById('pfMale').classList.toggle('active', g==='male');
+  document.getElementById('pfFemale').classList.toggle('active', g==='female');
+}
+function toggleProfileForm(show){
+  const el = document.getElementById('profileForm');
+  const s = show===undefined ? el.classList.contains('hidden') : show;
+  if(s) fillProfileForm();
+  el.classList.toggle('hidden', !s);
+}
+async function submitProfile(){
+  const p = readProfileForm();
+  if(!p.height || !p.weight || !p.age){ alert('키, 몸무게, 나이는 꼭 입력해주세요.'); return; }
+  if(!p.mode) p.mode = suggestMode(p);
+  profile = p;
+  await saveProfile();
+  await applyModeGoal(p.mode, false);
+  toggleProfileForm(false);
+  renderProfileCard();
+  generatePlan();
+}
+async function applyModeGoal(mode, regen=true){
+  if(!profile) return;
+  profile.mode = mode;
+  await saveProfile();
+  const t = computeTargets(profile, mode);
+  goal = {kcal:t.kcal, carb:t.carb, protein:t.protein, fat:t.fat, type: mode};
+  try{ await appStorage.set(goalKey, JSON.stringify(goal)); }catch(e){}
+  fillGoalInputs(); buildDietTypeButtons();
+  renderProfileCard();
+  renderAll();
+  if(regen && planDraft) generatePlan();
+}
+function renderProfileCard(){
+  const sum = document.getElementById('profileSummary');
+  const modeRow = document.getElementById('planModeRow');
+  if(!profile){
+    sum.innerHTML = '<div class="hint" style="margin:0 0 8px;">키·몸무게·나이만 넣으면 하루 목표와 끼니별 식단을 바로 짜드려요. 인바디 수치가 있으면 더 정확해져요.</div>';
+    modeRow.innerHTML = '';
+    document.getElementById('planModeWrap').classList.add('hidden');
+    document.getElementById('planActions').classList.add('hidden');
+    toggleProfileForm(true);
+    return;
+  }
+  const t = computeTargets(profile, profile.mode);
+  const cat = getBmiCategory(t.bmi).label;
+  const extra = [profile.muscle?`골격근 ${profile.muscle}kg`:'', profile.bodyFat?`체지방 ${profile.bodyFat}%`:''].filter(Boolean).join(' · ');
+  sum.innerHTML = `<div class="pf-line"><span>${profile.height}cm · ${profile.weight}kg${extra?' · '+extra:''} · 주 ${profile.days}회 운동</span><span class="pf-edit" onclick="toggleProfileForm()">수정</span></div>
+    <div class="pf-line"><span>BMI <b>${t.bmi.toFixed(1)}</b> (${cat}) · 하루 소모 약 <b>${Math.round(t.tdee)}</b>kcal</span></div>
+    <div class="pf-goal">목표 <b>${t.kcal}kcal</b> · 탄 ${t.carb}g · 단 ${t.protein}g · 지 ${t.fat}g</div>`;
+  document.getElementById('planModeWrap').classList.remove('hidden');
+  document.getElementById('planActions').classList.remove('hidden');
+  modeRow.innerHTML = '';
+  const rec = suggestMode(profile);
+  PLAN_MODES.forEach(m=>{
+    const b = document.createElement('button');
+    b.className = 'cat-chip' + (profile.mode===m ? ' active' : '');
+    b.textContent = m + (m===rec ? ' ★' : '');
+    b.onclick = ()=>applyModeGoal(m);
+    modeRow.appendChild(b);
+  });
+  document.getElementById('planModeHint').textContent = DIET_MODES[profile.mode].desc + ` (★ 지금 몸 상태 기준 추천: ${rec})`;
+}
+
+/* ===== 하루 식단 자동 생성 ===== */
+const PLAN_POOLS = {
+  bProt: ["계란 1개","그릭요거트 100g","프로틴 요거트 150g","단백질 쉐이크 1스쿱","계란흰자 3개","단백질 우유 1팩(250ml)","닭가슴살 소시지 1개"],
+  bCarb: ["오트밀 50g(건조)","통밀빵 1장","호밀빵 1장","고구마 200g","바나나 1개","베이글 1개","단호박 100g(찐것)"],
+  mProt: ["닭가슴살 100g","닭안심 100g","소고기 우둔살 100g","돼지고기 안심 100g","연어 100g","삼치구이 100g","새우 100g","두부 150g","오징어 100g","참치캔(물) 1캔","소고기 안심 100g","고등어구이 1토막(80g)","광어회 100g"],
+  mProtBulk: ["돼지고기 목살 100g","소고기 등심 100g","닭다리살(껍질X) 100g","연어 100g"],
+  mCarb: ["현미밥 1공기","잡곡밥 1공기","흰쌀밥 1공기","보리밥 1공기","고구마 200g","감자 1개(200g)","파스타면(삶은것) 100g","쌀국수(삶은것) 200g"],
+  mCarbDiet: ["곤약밥 1공기","현미밥 1공기","잡곡밥 1공기","고구마 200g","단호박 100g(찐것)"],
+  veg: ["삶은 브로콜리 100g","샐러드(드레싱X) 1접시","양배추 100g","시금치나물 1접시","방울토마토 10개","콩나물 100g","숙주나물 100g","양송이버섯 100g","파프리카 1개","아스파라거스 100g","배추김치 100g","청경채 100g"],
+  fat: ["올리브오일 1스푼","아보카도 1/2개","아몬드 20g","땅콩버터 1스푼","호두 5알","들기름 1스푼"],
+  sProt: ["그릭요거트 100g","단백질 우유 1팩(250ml)","RTD 프로틴 쉐이크 1팩","저지방 치즈스틱 1개","훈제란 2개","프로틴 요거트 150g","단백질바 1개"],
+  sSide: ["사과 1개","바나나 1개","블루베리 100g","귤 1개","키위 1개","아몬드 20g","방울토마토 10개"]
+};
+const MEAL_SHARE = {"아침":0.25,"점심":0.35,"저녁":0.30,"간식":0.10};
+let planDraft = null;
+
+function pick(arr, avoid){ const pool = arr.filter(n=>!avoid.has(n)); const src = pool.length?pool:arr; const n = src[Math.floor(Math.random()*src.length)]; avoid.add(n); return n; }
+function foodByName(n){ return FOODS.find(f=>f.name===n); }
+function stepInfo(food, role){
+  const p = foodPortion(food);
+  let step, min, max;
+  if(MASS_UNITS.includes(p.unit)){ step = role==='fat' ? 0.5 : 0.25; }
+  else if(["공기","스푼","스쿱","접시"].includes(p.unit)) step = 0.5;
+  else if(p.num>=5) step = 0.5;
+  else step = p.num>=1 ? 1/p.num : 1;
+  if(role==='veg'){ min=1; max=2; }
+  else if(role==='fat'){ min=0; max=2; }
+  else if(role==='side'){ min=1; max=1; }
+  else { min = step<1 ? 0.5 : step; max = role==='carb' ? 3 : 2.5; if(step===1) max = 4; }
+  return {step, min, max};
+}
+function generatePlan(){
+  if(!profile){ toggleProfileForm(true); return; }
+  const mode = profile.mode;
+  const diet = mode==="다이어트", lowcarb = mode==="저탄고지", bulk = mode==="벌크업"||mode==="린벌크";
+  const avoid = new Set();
+  const slots = [];
+  const add = (meal, role, name)=>{
+    const f = foodByName(name); if(!f) return;
+    const st = stepInfo(f, role);
+    if(lowcarb && (role==='fat'||role==='prot')) st.max += 1;
+    if(mode==="벌크업" && role==='carb') st.max += 1;
+    slots.push({meal, role, food:f, mult:1, ...st});
+  };
+  // 아침
+  add("아침","prot", pick(PLAN_POOLS.bProt, avoid));
+  if(!lowcarb) add("아침","carb", pick(PLAN_POOLS.bCarb, avoid));
+  else add("아침","fat", pick(PLAN_POOLS.fat, avoid));
+  // 점심·저녁
+  ["점심","저녁"].forEach(meal=>{
+    add(meal,"prot", pick(bulk && Math.random()<0.4 ? PLAN_POOLS.mProtBulk : PLAN_POOLS.mProt, avoid));
+    if(!lowcarb) add(meal,"carb", pick(diet ? PLAN_POOLS.mCarbDiet : PLAN_POOLS.mCarb, avoid));
+    add(meal,"veg", pick(PLAN_POOLS.veg, avoid));
+    add(meal,"fat", pick(PLAN_POOLS.fat, avoid));
+    if(lowcarb) add(meal,"fat", pick(PLAN_POOLS.fat, avoid));
+  });
+  // 간식
+  add("간식","prot", pick(PLAN_POOLS.sProt, avoid));
+  if(!diet || goal.kcal>1800) add("간식", lowcarb ? "fat" : "side", pick(lowcarb ? PLAN_POOLS.fat : PLAN_POOLS.sSide, avoid));
+
+  optimizePlan(slots, goal);
+  planDraft = slots.filter(s=>s.mult>0.001);
+  renderPlan();
+}
+function planTotals(slots){
+  const tot = {kcal:0,carb:0,protein:0,fat:0}, meals = {};
+  slots.forEach(s=>{
+    const k = s.food.kcal*s.mult;
+    tot.kcal+=k; tot.carb+=s.food.carb*s.mult; tot.protein+=s.food.protein*s.mult; tot.fat+=s.food.fat*s.mult;
+    meals[s.meal] = (meals[s.meal]||0) + k;
+  });
+  return {tot, meals};
+}
+function planError(slots, g){
+  const {tot, meals} = planTotals(slots);
+  const sq = (a,b,s)=>((a-b)/s)**2;
+  let e = 3*sq(tot.kcal, g.kcal, g.kcal) + 2*sq(tot.protein, g.protein, Math.max(g.protein,40))
+        + sq(tot.carb, g.carb, Math.max(g.carb,60)) + sq(tot.fat, g.fat, Math.max(g.fat,30));
+  Object.keys(MEAL_SHARE).forEach(m=>{ if(meals[m]!==undefined) e += 0.6*sq(meals[m], g.kcal*MEAL_SHARE[m], g.kcal); });
+  return e;
+}
+function optimizePlan(slots, g){
+  slots.forEach(s=>{ s.mult = s.role==='fat' ? 0 : Math.max(s.min, Math.min(s.max, s.role==='veg'||s.role==='side' ? 1 : 1)); });
+  let best = planError(slots, g), improved = true, guard = 0;
+  while(improved && guard++ < 400){
+    improved = false;
+    for(const s of slots){
+      for(const d of [s.step, -s.step]){
+        const nv = Math.round((s.mult + d)*100)/100;
+        if(nv < s.min - 1e-9 || nv > s.max + 1e-9) continue;
+        const old = s.mult; s.mult = nv;
+        const e = planError(slots, g);
+        if(e < best - 1e-6){ best = e; improved = true; } else s.mult = old;
+      }
+    }
+  }
+}
+function renderPlan(){
+  const box = document.getElementById('planList');
+  if(!planDraft){ box.innerHTML=''; document.getElementById('planApplyRow').classList.add('hidden'); return; }
+  box.innerHTML = '';
+  ["아침","점심","저녁","간식"].forEach(meal=>{
+    const items = planDraft.filter(s=>s.meal===meal);
+    if(!items.length) return;
+    const info = mealTagInfo(meal);
+    const kcal = items.reduce((a,s)=>a+s.food.kcal*s.mult,0);
+    const wrap = document.createElement('div'); wrap.className='plan-meal';
+    wrap.innerHTML = `<div class="plan-meal-head"><span style="color:${info.color}">● ${meal}</span><span>${Math.round(kcal)}kcal</span></div>`;
+    items.forEach(s=>{
+      const it = makeLogItem(s.food, s.mult, meal, false);
+      const d = document.createElement('div'); d.className='plan-item';
+      d.innerHTML = `<span>${escapeHtml(it.name)}${it.qty>1?' × '+it.qty:''}</span><span class="meta">${Math.round(s.food.kcal*s.mult)}kcal · 단${Math.round(s.food.protein*s.mult)}</span>`;
+      wrap.appendChild(d);
+    });
+    box.appendChild(wrap);
+  });
+  const {tot} = planTotals(planDraft);
+  const sumEl = document.createElement('div'); sumEl.className='plan-sum';
+  sumEl.innerHTML = `합계 <b>${Math.round(tot.kcal)}</b>/${goal.kcal}kcal · 탄 ${Math.round(tot.carb)}/${goal.carb} · 단 ${Math.round(tot.protein)}/${goal.protein} · 지 ${Math.round(tot.fat)}/${goal.fat}g`;
+  box.appendChild(sumEl);
+  document.getElementById('planApplyRow').classList.remove('hidden');
+  document.getElementById('planApplyBtn').textContent = `${fmtDisplay(currentDate)} 식단에 넣기`;
+}
+async function applyPlan(replace){
+  if(!planDraft) return;
+  if(replace && currentLog.length && !confirm(`${fmtDisplay(currentDate)}에 있던 ${currentLog.length}개 항목을 지우고 새 식단으로 바꿀까요?`)) return;
+  const items = planDraft.map(s=>makeLogItem(s.food, s.mult, s.meal, false));
+  currentLog = replace ? items : [...currentLog, ...items];
+  await saveLog();
+  renderAll();
+  planDraft = null; renderPlan();
+  showToast(`식단 ${items.length}개를 넣었어요. 먹으면 체크하세요!`);
+  document.getElementById('logList').scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function fillWeek(){
+  if(!planDraft) return;
+  if(!confirm('내일부터 6일 동안 매일 다른 식단을 자동으로 넣을까요? (이미 기록이 있는 날은 건너뛰어요)')) return;
+  let filled = 0;
+  for(let i=1;i<=6;i++){
+    const d = new Date(currentDate); d.setDate(d.getDate()+i);
+    const r = await appStorage.get(fmtKey(d));
+    if(r && r.value && JSON.parse(r.value).length) continue;
+    const saved = planDraft;
+    generatePlan();
+    await appStorage.set(fmtKey(d), JSON.stringify(planDraft.map(s=>makeLogItem(s.food, s.mult, s.meal, false))));
+    planDraft = saved;
+    filled++;
+  }
+  renderPlan();
+  showToast(filled ? `${filled}일치 식단을 채웠어요` : '채울 빈 날짜가 없어요');
+}
+
+function fillCalcFromProfile(){
+  if(!profile) return;
+  setGender(profile.gender||'male');
+  const s=(id,v)=>{ if(v) document.getElementById(id).value=v; };
+  s('calcHeight',profile.height); s('calcWeight',profile.weight); s('calcAge',profile.age);
+  s('calcBodyFat',profile.bodyFat); s('calcMuscleMass',profile.muscle);
+  document.getElementById('activityDays').value = profile.days ?? 4;
+  if(DIET_MODES[profile.mode]) calcGoalDir = profile.mode;
+}
+
 (async function init(){
   await loadGoal();
+  await loadProfile();
+  fillCalcFromProfile();
   await loadCustomFoods();
   buildMealTagChips();
   await loadForDate();
@@ -1437,6 +2047,7 @@ function renderInfoList(){
   renderInfoList();
   buildCategoryChips();
   buildInfoCategoryChips();
+  renderProfileCard();
 })();
 </script>
 <script>
