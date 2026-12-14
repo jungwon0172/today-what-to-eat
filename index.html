@@ -49,8 +49,8 @@
   .sub{color:var(--ink-soft);font-size:13px;margin:0 0 20px;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;}
   .card h2{font-size:14px;font-weight:700;margin:0 0 12px;color:var(--forest);}
-  .tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
-  .tabs button{flex:1 1 auto;min-width:90px;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;}
+  .tabs button{min-width:0;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
   .tabs button.active{background:var(--forest);color:#fff;border-color:var(--forest);}
   .hidden{display:none;}
 
@@ -189,6 +189,7 @@
 
   <div class="tabs">
     <button id="tabDash" class="active" onclick="switchTab('dash')">투두</button>
+    <button id="tabMeals" onclick="switchTab('meals')">식단 목록</button>
     <button id="tabProg" onclick="switchTab('prog')">내 변화</button>
     <button id="tabCalc" onclick="switchTab('calc')">적정 섭취량 계산기</button>
     <button id="tabInfo" onclick="switchTab('info')">건강 정보</button>
@@ -325,8 +326,23 @@
     </div>
   </div>
 
+  <div id="mealsPanel" class="hidden">
+    <div class="card" id="mealListCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="listTitle" style="margin:0;">이 날의 식단 투두</h2>
+        <div style="display:flex;gap:6px;">
+          <button onclick="copyFromYesterday()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--forest);background:var(--forest-soft);font-size:11px;font-weight:700;cursor:pointer;color:var(--forest);">↩ 어제 식단</button>
+          <button onclick="startCopyDay()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:600;cursor:pointer;color:var(--ink-soft);">📋 전체 복사</button>
+          <button onclick="clearDay()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:600;cursor:pointer;color:var(--berry);">🗑 전체 삭제</button>
+        </div>
+      </div>
+      <div id="copyModeHint" class="hint hidden" style="color:var(--forest);font-weight:600;">복사할 날짜를 위 달력에서 선택해주세요. <span style="text-decoration:underline;cursor:pointer;" onclick="cancelCopyMode()">취소</span></div>
+      <div id="logList" style="margin-top:8px;"><div class="empty">아직 항목이 없어요.</div></div>
+    </div>
+  </div>
+
   <div id="dashPanel">
-    <div class="card">
+    <div class="card" id="dateCard">
       <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:2px;">
         <div class="jump-today" onclick="goToday()">오늘로 이동</div>
         <div class="jump-today" onclick="toggleCalendar()">📅 달력</div>
@@ -428,17 +444,14 @@
       <div id="recList"></div>
     </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 id="listTitle" style="margin:0;">이 날의 식단 투두</h2>
-        <div style="display:flex;gap:6px;">
-          <button onclick="copyFromYesterday()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--forest);background:var(--forest-soft);font-size:11px;font-weight:700;cursor:pointer;color:var(--forest);">↩ 어제 식단</button>
-          <button onclick="startCopyDay()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:600;cursor:pointer;color:var(--ink-soft);">📋 전체 복사</button>
-          <button onclick="clearDay()" style="padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:600;cursor:pointer;color:var(--berry);">🗑 전체 삭제</button>
+    <div class="card" id="mealSummaryCard" onclick="switchTab('meals')" style="cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 id="mealSummaryTitle" style="margin:0 0 4px;">📋 이 날의 식단</h2>
+          <div id="mealSummaryText" style="font-size:12.5px;color:var(--ink-soft);">아직 항목이 없어요.</div>
         </div>
+        <span style="flex-shrink:0;font-size:12px;font-weight:700;color:var(--forest);">식단 목록 보기 ›</span>
       </div>
-      <div id="copyModeHint" class="hint hidden" style="color:var(--forest);font-weight:600;">복사할 날짜를 위 달력에서 선택해주세요. <span style="text-decoration:underline;cursor:pointer;" onclick="cancelCopyMode()">취소</span></div>
-      <div id="logList" style="margin-top:8px;"><div class="empty">아직 항목이 없어요.</div></div>
     </div>
 
     <div class="card">
@@ -961,13 +974,19 @@ const DIET_MODES = {
 };
 
 function switchTab(tab){
-  const tabs = {dash:['tabDash','dashPanel'], prog:['tabProg','progPanel'], calc:['tabCalc','calcPanel'], info:['tabInfo','infoPanel'], goal:['tabGoal','goalPanel']};
+  const tabs = {dash:['tabDash','dashPanel'], meals:['tabMeals','mealsPanel'], prog:['tabProg','progPanel'], calc:['tabCalc','calcPanel'], info:['tabInfo','infoPanel'], goal:['tabGoal','goalPanel']};
   Object.entries(tabs).forEach(([k,[t,pn]])=>{
     document.getElementById(t).classList.toggle('active', tab===k);
     document.getElementById(pn).classList.toggle('hidden', tab!==k);
   });
+  // 날짜·달력·탄단지 카드는 투두와 식단 목록이 같이 써요. 보고 있는 탭 맨 위로 옮겨요.
+  if(tab==='dash' || tab==='meals'){
+    const panel = document.getElementById(tab==='dash' ? 'dashPanel' : 'mealsPanel');
+    const dateCard = document.getElementById('dateCard');
+    if(dateCard.parentNode !== panel) panel.insertBefore(dateCard, panel.firstChild);
+  }
   if(tab==='prog' && typeof renderProgress==='function') renderProgress();
-  if(tab==='dash' && typeof renderDayType==='function'){ renderDayType(); renderWater(); }
+  if((tab==='dash' || tab==='meals') && typeof renderDayType==='function'){ renderDayType(); renderWater(); }
 }
 
 let calcGender = 'male';
@@ -1346,7 +1365,16 @@ function changeQty(idx, delta){
   renderAll();
 }
 
+function renderMealSummary(){
+  const box = document.getElementById('mealSummaryText');
+  if(!box) return;
+  document.getElementById('mealSummaryTitle').textContent = isTodayDate(currentDate) ? '📋 오늘의 식단' : '📋 이 날의 식단';
+  if(currentLog.length===0){ box.textContent = '아직 항목이 없어요.'; return; }
+  const eaten = currentLog.filter(f=>f.eaten).length;
+  box.textContent = `${currentLog.length}개 · 먹음 ${eaten} · 예정 ${currentLog.length-eaten}`;
+}
 function renderLog(){
+  renderMealSummary();
   const list = document.getElementById('logList');
   if(currentLog.length===0){
     list.innerHTML = '<div class="empty">아직 항목이 없어요.</div>';
@@ -2163,6 +2191,7 @@ async function applyPlan(replace){
   renderAll();
   planDraft = null; renderPlan();
   showToast(`식단 ${items.length}개를 넣었어요. 먹으면 체크하세요!`);
+  switchTab('meals');
   document.getElementById('logList').scrollIntoView({behavior:'smooth', block:'start'});
 }
 async function fillWeek(){
